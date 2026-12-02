@@ -1,0 +1,128 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Parcours IFC</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#fff;color:#222}
+.page{padding:28px 30px 0;background:linear-gradient(135deg,#fff6ee 0%,#fff 35%,#fff 70%,#fff8e6 100%)}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.logo{display:flex;align-items:center;gap:10px;font-size:64px;font-weight:800;color:#222;letter-spacing:-2px}
+.logo svg{width:70px;height:70px}
+.title{text-align:center}
+.title h1{font-size:50px;font-weight:800;letter-spacing:-1px}
+.title h1 span{color:#d9262c}.title h1 b{color:#d9262c;font-size:62px}
+.title p{font-size:21px;font-weight:600;margin-top:4px}
+.tag{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;color:#d9262c;font-size:32px;line-height:1.1;text-align:center;transform:rotate(-6deg)}
+.years{display:grid;grid-template-columns:1.25fr 1.25fr 1fr 1fr 1fr;gap:10px}
+.yh{color:#fff;text-align:center;padding:8px 0 10px;clip-path:polygon(0 0,95% 0,100% 50%,95% 100%,0 100%,4% 50%);font-weight:700}
+.y:first-child .yh{clip-path:polygon(0 0,95% 0,100% 50%,95% 100%,0 100%)}
+.y:last-child .yh{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,4% 50%)}
+.yh small{display:block;font-size:20px;font-weight:500}.yh div{font-size:30px}
+.c1{background:#d9262c}.c2{background:#ef7a22}.c3{background:#f5c518;color:#222!important}.c4{background:#e4472b}.c5{background:#222}
+.box{border:1px solid #f1d6c8;border-radius:0 0 10px 10px;padding:12px 10px;height:390px;background:#fff;display:flex;flex-direction:column}
+.choice{text-align:center;color:#d9262c;font-weight:700;font-size:18px;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+.opt{border:1px solid #f3cfc0;border-radius:6px;background:#fffaf7;font-size:13px}
+.opt h4{color:#fff;text-align:center;padding:5px;font-size:15px;border-radius:5px 5px 0 0}
+.opt .sub{text-align:center;color:#555;padding:5px 4px;min-height:44px}
+.ico{display:flex;justify-content:center;margin:6px 0 8px}
+.ico svg{width:56px;height:48px}
+ul{list-style:none}
+.opt li{padding:3px 8px;font-size:13.5px}
+li::before{content:"✔";color:#d9262c;margin-right:6px;font-weight:700}
+.badge{margin-top:10px;color:#fff;text-align:center;border-radius:20px;padding:7px;font-weight:700;font-size:16px}
+.ptitle{text-align:center;font-weight:700;font-size:18px;min-height:50px}
+.big{display:flex;justify-content:center;margin:14px 0}.big svg{width:120px;height:90px}
+.list li{font-size:17px;padding:3px 6px}
+.c5b li::before{color:#d9262c}
+.certbar{margin:18px 0 10px;background:#222;color:#fff;display:flex;align-items:center;gap:20px;padding:9px 20px;border-radius:4px}
+.certbar h2{font-size:26px;font-weight:700;margin-left:200px}.certbar span{font-style:italic;font-size:15px;opacity:.9}
+.certs{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.cert{border:1px solid #eee;border-radius:6px;background:#fff;text-align:center;overflow:hidden;box-shadow:0 1px 3px #0001}
+.cert .lv{color:#fff;font-weight:700;font-size:15px;padding:5px 0}
+.cert .lv.c3{color:#222}
+.brand{font-weight:800;font-size:20px;margin-top:10px;letter-spacing:.5px}
+.cisco{color:#1ba0d7}.storm{color:#1d63c8;font-size:15px}.aws{color:#222;font-size:30px;margin-top:4px}.az{color:#0078d4;font-size:17px}.rm{color:#222}
+.cert .nm{font-weight:700;font-size:19px;margin-top:4px}
+.cert .ds{font-size:12.5px;color:#555;padding:4px 6px 10px;min-height:44px}
+.timeline{position:relative;height:60px;margin-top:8px}
+.line{position:absolute;top:12px;height:4px}
+.dot{position:absolute;top:7px;width:14px;height:14px;border-radius:50%}
+.yl{position:absolute;top:28px;font-weight:700;font-size:21px;transform:translateX(-50%)}
+footer{background:#222;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:20px 30px;margin:0 -30px}
+.ctf{display:flex;gap:14px;align-items:center;border-right:1px solid #555;padding-right:30px}
+.ctf h3{color:#f5c518;font-size:24px;line-height:1.15}.ctf p{font-size:13px;color:#ccc;max-width:250px;margin-top:4px}
+.feat{display:flex;align-items:center;gap:10px;font-size:17px;color:#eee}
+.feat svg{width:42px;height:42px;flex:none}
+.slogan{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:30px;line-height:1.1;transform:rotate(-8deg);text-align:center}
+</style></head><body><div class="page">
+<header>
+ <div class="logo"><svg viewBox="0 0 70 70"><polygon points="0,70 30,10 45,40 70,0 70,70" fill="#d9262c"/><polygon points="20,70 45,20 60,45 70,30 70,70" fill="#f5a623"/><polygon points="40,70 55,40 70,60 70,70" fill="#f5c518"/></svg>ifc</div>
+ <div class="title"><h1>Un parcours complet <span>en</span> <b>5 ans</b></h1><p>Du BTS au Master &nbsp;•&nbsp; 2 spécialités &nbsp;•&nbsp; Une même vision : votre avenir</p></div>
+ <div class="tag">De la formation<br>à l'expertise</div>
+</header>
+
+<div class="years">
+ <!-- Année 1 & 2 -->
+ <div class="y"><div class="yh c1"><small>Année 1</small><div>BTS SIO</div></div>
+  <div class="box"><div class="choice">Deux options au choix</div><div class="opts">
+   <div class="opt"><h4 class="c1">Option SISR</h4><div class="sub">Solutions d'Infrastructure, Systèmes et Réseaux</div><div class="ico">SRV</div><ul><li>Réseaux et télécoms</li><li>Systèmes et virtualisation</li><li>Administration réseau</li><li>Sécurité des infrastructures</li></ul></div>
+   <div class="opt"><h4 class="c1">Option SLAM</h4><div class="sub">Solutions Logicielles et Applications Métiers</div><div class="ico">CODE</div><ul><li>Développement d'applications</li><li>Bases de données</li><li>Cybersécurité</li><li>Support et maintenance</li></ul></div>
+  </div><div class="badge c1">BTS 1 – SISR ou SLAM</div></div></div>
+ <div class="y"><div class="yh c2"><small>Année 2</small><div>BTS SIO</div></div>
+  <div class="box"><div class="choice">Deux options au choix</div><div class="opts">
+   <div class="opt"><h4 class="c2">Option SISR</h4><div class="sub">Solutions d'Infrastructure, Systèmes et Réseaux</div><div class="ico">SRV</div><ul><li>Réseaux et télécoms</li><li>Systèmes et virtualisation</li><li>Administration réseau</li><li>Sécurité des infrastructures</li></ul></div>
+   <div class="opt"><h4 class="c2">Option SLAM</h4><div class="sub">Solutions Logicielles et Applications Métiers</div><div class="ico">CODE</div><ul><li>Développement d'applications</li><li>Bases de données</li><li>Cybersécurité</li><li>Support et maintenance</li></ul></div>
+  </div><div class="badge c2">BTS 2 – SISR ou SLAM</div></div></div>
+ <div class="y"><div class="yh c3"><small>Année 3</small><div>Bachelor</div></div>
+  <div class="box"><div class="ptitle">Chef de projet en systèmes d'information et réseaux</div><div class="big">PM</div>
+  <ul class="list"><li>Gestion de projet</li><li>Analyse des besoins</li><li>Architecture réseau</li><li>Administration système</li><li>Sécurité des systèmes</li><li>Management d'équipe</li></ul></div></div>
+ <div class="y"><div class="yh c4"><small>Année 4</small><div>Master 1</div></div>
+  <div class="box" style="background:#fff5f2"><div class="ptitle">Ingénierie des systèmes et réseaux</div><div class="big">CLOUD</div>
+  <ul class="list"><li>Réseaux avancés</li><li>Sécurité offensive &amp; défensive</li><li>Cloud &amp; virtualisation</li><li>Pilotage de projets</li></ul></div></div>
+ <div class="y"><div class="yh c5"><small>Année 5</small><div>Master 2</div></div>
+  <div class="box"><div class="ptitle">Ingénierie des systèmes et réseaux</div><div class="big">LOCK</div>
+  <ul class="list c5b"><li>CCNP 2</li><li>AWS (cloud computing)</li><li>Azure (cloud computing)</li><li>Architecture &amp; haute disponibilité</li><li>Innovation &amp; recherche</li></ul></div></div>
+</div>
+
+<div class="certbar"><h2>🏅 Un parcours de certifications intégré</h2><span>Des certifications professionnelles pour booster votre expertise et votre employabilité.</span></div>
+<div class="certs">
+ <div class="cert"><div class="lv c1">BTS 1</div><div class="brand cisco">CISCO</div><div class="nm">CCNA 1</div><div class="ds">Introduction aux réseaux et aux fondamentaux Cisco</div></div>
+ <div class="cert"><div class="lv c1">BTS 2</div><div class="brand cisco">CISCO</div><div class="nm">CCNA 2</div><div class="ds">Approfondissement des réseaux Cisco</div></div>
+ <div class="cert"><div class="lv c3">Bachelor</div><div class="brand cisco">CISCO</div><div class="nm">CCNA 3</div><div class="ds">Routage et switching avancés</div></div>
+ <div class="cert"><div class="lv c3">Bachelor</div><div class="brand cisco">CISCO</div><div class="nm">CyberOps</div><div class="ds">Surveillance et analyse des menaces</div></div>
+ <div class="cert"><div class="lv c3">Bachelor</div><div class="brand rm">☠</div><div class="nm">Root-Me</div><div class="ds">Challenges de cybersécurité</div></div>
+ <div class="cert"><div class="lv c3">Bachelor</div><div class="brand storm">STORMSHIELD</div><div class="nm">CSNA</div><div class="ds">Sécurité des réseaux avec Stormshield</div></div>
+ <div class="cert"><div class="lv c4">Master 1</div><div class="brand storm">STORMSHIELD</div><div class="nm">CSNE</div><div class="ds">Expertise en cybersécurité avec Stormshield</div></div>
+ <div class="cert"><div class="lv c4">Master 1</div><div class="brand cisco">CISCO</div><div class="nm">CCNP 1</div><div class="ds">Routage &amp; switching avancés</div></div>
+ <div class="cert"><div class="lv c5">Master 2</div><div class="brand cisco">CISCO</div><div class="nm">CCNP 2</div><div class="ds">Conception et mise en œuvre de réseaux complexes</div></div>
+ <div class="cert"><div class="lv c5">Master 2</div><div class="brand aws">aws</div><div class="nm">AWS</div><div class="ds">Cloud Computing</div></div>
+ <div class="cert"><div class="lv c5">Master 2</div><div class="brand az">Microsoft Azure</div><div class="nm">Azure</div><div class="ds">Cloud Computing</div></div>
+</div>
+<div class="timeline" id="tl"></div>
+
+<footer>
+ <div class="ctf"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.6"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M10 18h4"/></svg><div><h3>CTF Interne<br>&amp; Event Cybersécurité</h3><p>Un challenge annuel mêlant compétition, IT Protection et esprit d'équipe</p></div></div>
+ <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 12l8-8"/></svg>Une formation<br>professionnalisante</div>
+ <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8 12l3 3 5-6"/></svg>Des certifications<br>de référence</div>
+ <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.2"/><circle cx="19" cy="9" r="2.2"/><path d="M6 20a6 6 0 0 1 12 0M1 19a4 4 0 0 1 5-4M23 19a4 4 0 0 0-5-4"/></svg>Un accompagnement<br>personnalisé</div>
+ <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M14 4c4-2 6 0 6 0s2 2 0 6l-7 7-6-6z"/><circle cx="15" cy="9" r="1.5"/><path d="M7 11l-3 1 3 3M13 17l-1 3-3-3M5 19l2-2"/></svg>Vers votre avenir<br>dans l'IT et la cybersécurité</div>
+ <div class="slogan">Votre réussite,<br>notre priorité</div>
+</footer>
+</div>
+<script>
+// icons
+const I={
+SRV:'<svg viewBox="0 0 56 48" fill="none" stroke="#d9262c" stroke-width="2"><rect x="10" y="2" width="22" height="8" rx="1"/><rect x="10" y="12" width="22" height="8" rx="1"/><rect x="10" y="22" width="22" height="8" rx="1"/><path d="M21 30v6M8 36h40M8 36v4M28 36v4M48 36v4"/><circle cx="8" cy="43" r="3"/><circle cx="28" cy="43" r="3"/><circle cx="48" cy="43" r="3"/></svg>',
+CODE:'<svg viewBox="0 0 56 48" fill="none" stroke="#d9262c" stroke-width="2"><rect x="6" y="4" width="44" height="30" rx="2"/><path d="M2 40h52l-4 4H6z"/><path d="M22 13l-6 6 6 6M34 13l6 6-6 6M30 11l-4 16"/></svg>',
+PM:'<svg viewBox="0 0 120 90" fill="none" stroke="#d9262c" stroke-width="3"><circle cx="32" cy="22" r="13"/><path d="M8 70a24 24 0 0 1 48 0"/><rect x="62" y="8" width="50" height="44" rx="3"/><path d="M70 20h34M70 30h34M70 40h22"/><circle cx="58" cy="72" r="8"/><circle cx="88" cy="64" r="8"/><path d="M58 60v-4M58 88v-4M46 72h-4M74 72h-4M88 52v-4M88 80v-4M76 64h-4M104 64h-4"/></svg>',
+CLOUD:'<svg viewBox="0 0 120 90" fill="none" stroke="#d9262c" stroke-width="3"><path d="M28 62a18 18 0 0 1 2-36 26 26 0 0 1 50-4 20 20 0 0 1 14 40"/><rect x="40" y="34" width="36" height="12" rx="2"/><rect x="40" y="48" width="36" height="12" rx="2"/><rect x="40" y="62" width="36" height="12" rx="2"/><path d="M88 58l12 4v10c0 7-6 12-12 14-6-2-12-7-12-14V62z"/><path d="M83 72l4 4 7-8"/></svg>',
+LOCK:'<svg viewBox="0 0 120 90" fill="none" stroke="#d9262c" stroke-width="3"><path d="M26 60a16 16 0 0 1 4-32 28 28 0 0 1 54-6 20 20 0 0 1 10 38"/><path d="M60 22l22 8v20c0 14-10 24-22 30-12-6-22-16-22-30V30z"/><rect x="50" y="46" width="20" height="16" rx="2"/><path d="M54 46v-6a6 6 0 0 1 12 0v6"/></svg>'};
+document.querySelectorAll('.ico,.big').forEach(e=>e.innerHTML=I[e.textContent.trim()]);
+// timeline aligned to cert columns
+const certs=[...document.querySelectorAll('.cert')],tl=document.getElementById('tl'),o=tl.getBoundingClientRect().left;
+const col=['#d9262c','#d9262c','#f5c518','#f5c518','#f5c518','#f5c518','#e4472b','#e4472b','#222','#222','#222'];
+const xs=certs.map(c=>{const r=c.getBoundingClientRect();return r.left-o+r.width/2});
+let h='';for(let i=0;i<xs.length-1;i++)h+=`<div class="line" style="left:${xs[i]}px;width:${xs[i+1]-xs[i]}px;background:${col[i+1]}"></div>`;
+xs.forEach((x,i)=>h+=`<div class="dot" style="left:${x-7}px;background:${col[i]}"></div>`);
+[[0,'Année 1','#d9262c'],[1,'Année 2','#d9262c'],[3.5,'Année 3','#e0a800'],[6.5,'Année 4','#d9262c'],[9,'Année 5','#222']].forEach(([i,t,c])=>{const x=Number.isInteger(i)?xs[i]:(xs[Math.floor(i)]+xs[Math.ceil(i)])/2;h+=`<div class="yl" style="left:${x}px;color:${c}">${t}</div>`});
+tl.innerHTML=h;
+</script></body></html>
